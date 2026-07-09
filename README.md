@@ -1,3 +1,17 @@
+<!--
+Hugging Face Spaces metadata (used when this repo is pushed to a Space).
+Ignored by GitHub's Markdown renderer.
+-->
+---
+title: Leukemia Detection Backend
+emoji: 🩸
+colorFrom: red
+colorTo: gray
+sdk: docker
+app_port: 7860
+pinned: false
+---
+
 # Leukemia Classifier (FYP)
 
 Final-year project for classifying peripheral blood smear images into leukemia-related categories using **transfer learning** with **EfficientNet-B0** (PyTorch). This repository includes **training scripts**, a **FastAPI inference service** with **Grad-CAM** heatmaps, and **upload validation** to reduce low-quality or out-of-distribution inputs.
