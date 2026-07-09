@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Runtime artifacts — user-uploaded images and generated heatmaps
+api/uploaded_images/
+api/outputs/
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+
+# Editor / tooling
+.vscode/
+.claude/
+.expo/
+node_modules/
+package-lock.json
+
+# OS
+.DS_Store
+Thumbs.db
