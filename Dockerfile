@@ -19,9 +19,10 @@ COPY leukemia_classifier.pth ./leukemia_classifier.pth
 COPY class_names.txt ./class_names.txt
 COPY api ./api
 
-# HF Spaces routes traffic to port 7860. API_PUBLIC_URL is set at runtime (Space secret)
-# so returned image URLs point at the public Space domain.
+# Hosts inject PORT at runtime (Render, Cloud Run, HF Spaces = 7860). Default 7860.
 ENV PORT=7860
+# Keep the memory/CPU footprint small for free tiers (single inference worker).
+ENV OMP_NUM_THREADS=1
 EXPOSE 7860
 
 WORKDIR /app/api
