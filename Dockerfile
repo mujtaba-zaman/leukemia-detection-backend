@@ -1,4 +1,5 @@
-# Leukemia Detection backend — FastAPI + PyTorch, packaged for Hugging Face Spaces (Docker SDK).
+# Leukemia Detection backend — FastAPI + PyTorch, containerized for any Docker host
+# (built/run on an AWS EC2 free-tier instance).
 FROM python:3.11-slim
 
 # System deps for Pillow / torchvision image handling.
@@ -19,11 +20,11 @@ COPY leukemia_classifier.pth ./leukemia_classifier.pth
 COPY class_names.txt ./class_names.txt
 COPY api ./api
 
-# Hosts inject PORT at runtime (Render, Cloud Run, HF Spaces = 7860). Default 7860.
-ENV PORT=7860
-# Keep the memory/CPU footprint small for free tiers (single inference worker).
+# Listen on 8000 (override with -e PORT=... if needed).
+ENV PORT=8000
+# Keep the memory/CPU footprint small on a small instance (single inference worker).
 ENV OMP_NUM_THREADS=1
-EXPOSE 7860
+EXPOSE 8000
 
 WORKDIR /app/api
-CMD ["sh", "-c", "uvicorn main:app --host 0.0.0.0 --port ${PORT:-7860}"]
+CMD ["sh", "-c", "uvicorn main:app --host 0.0.0.0 --port ${PORT:-8000}"]
